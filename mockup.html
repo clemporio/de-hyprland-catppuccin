@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>DE5 - Hyprland + Catppuccin Mocha</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --base: #1e1e2e;
+    --mantle: #181825;
+    --crust: #11111b;
+    --surface0: #313244;
+    --surface1: #45475a;
+    --surface2: #585b70;
+    --overlay0: #6c7086;
+    --overlay1: #7f849c;
+    --overlay2: #9399b2;
+    --subtext0: #a6adc8;
+    --subtext1: #bac2de;
+    --text: #cdd6f4;
+    --lavender: #b4befe;
+    --blue: #89b4fa;
+    --sapphire: #74c7ec;
+    --sky: #89dceb;
+    --teal: #94e2d5;
+    --green: #a6e3a1;
+    --yellow: #f9e2af;
+    --peach: #fab387;
+    --maroon: #eba0ac;
+    --red: #f38ba8;
+    --mauve: #cba6f7;
+    --pink: #f5c2e7;
+    --flamingo: #f2cdcd;
+    --rosewater: #f5e0dc;
+  }
+
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    background: var(--base);
+    position: relative;
+  }
+
+  /* === WALLPAPER: Abstract flowing Catppuccin art === */
+  .wallpaper {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    background: var(--base);
+  }
+
+  /* Large abstract gradient blobs */
+  .wall-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+  }
+  .wall-blob.b1 {
+    width: 800px; height: 800px;
+    top: -200px; left: -100px;
+    background: radial-gradient(circle, var(--mauve) 0%, transparent 70%);
+    opacity: 0.25;
+  }
+  .wall-blob.b2 {
+    width: 600px; height: 600px;
+    top: 300px; right: -100px;
+    background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+    opacity: 0.2;
+  }
+  .wall-blob.b3 {
+    width: 500px; height: 500px;
+    bottom: -100px; left: 300px;
+    background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+    opacity: 0.18;
+  }
+  .wall-blob.b4 {
+    width: 400px; height: 400px;
+    top: 100px; left: 600px;
+    background: radial-gradient(circle, var(--sapphire) 0%, transparent 70%);
+    opacity: 0.12;
+  }
+  .wall-blob.b5 {
+    width: 350px; height: 350px;
+    bottom: 200px; right: 300px;
+    background: radial-gradient(circle, var(--mauve) 0%, transparent 70%);
+    opacity: 0.15;
+  }
+  .wall-blob.b6 {
+    width: 700px; height: 700px;
+    top: 200px; left: 800px;
+    background: radial-gradient(ellipse at 40% 50%, var(--blue) 0%, var(--mauve) 40%, transparent 70%);
+    opacity: 0.1;
+  }
+
+  /* Flowing wave shapes */
+  .wall-wave {
+    position: absolute;
+    width: 100%;
+    height: 300px;
+    bottom: 100px;
+    left: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(203, 166, 247, 0.03) 30%,
+      rgba(137, 180, 250, 0.05) 60%,
+      rgba(245, 194, 231, 0.03) 80%,
+      transparent 100%
+    );
+    border-radius: 50% 50% 0 0;
+    transform: scaleX(1.5);
+  }
+  .wall-wave2 {
+    position: absolute;
+    width: 100%;
+    height: 200px;
+    top: 150px;
+    left: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(137, 180, 250, 0.04) 40%,
+      rgba(203, 166, 247, 0.03) 70%,
+      transparent 100%
+    );
+    border-radius: 0 0 50% 50%;
+    transform: scaleX(1.3);
+  }
+
+  /* Subtle mesh gradient overlay */
+  .wall-mesh {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(245, 194, 231, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(137, 180, 250, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(203, 166, 247, 0.04) 0%, transparent 60%);
+  }
+
+  /* Fine noise texture overlay */
+  .wall-noise {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+  }
+
+  /* === WAYBAR === */
+  .waybar {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    right: 12px;
+    height: 36px;
+    background: rgba(30, 30, 46, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    z-index: 100;
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.3),
+      0 1px 0 rgba(205, 214, 244, 0.03) inset;
+    border: 1px solid rgba(69, 71, 90, 0.4);
+  }
+
+  .waybar-left,
+  .waybar-center,
+  .waybar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .waybar-left { justify-content: flex-start; }
+  .waybar-center { position: absolute; left: 50%; transform: translateX(-50%); }
+  .waybar-right { justify-content: flex-end; }
+
+  /* Workspace pills */
+  .ws-pill {
+    width: 28px; height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--overlay1);
+    border-radius: 8px;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .ws-pill.active {
+    background: var(--mauve);
+    color: var(--crust);
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(203, 166, 247, 0.3);
+  }
+  .ws-pill.occupied {
+    color: var(--text);
+  }
+  .ws-pill.occupied::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--overlay1);
+  }
+
+  /* Clock */
+  .waybar-clock {
+    font-size: 12px;
+    color: var(--lavender);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .waybar-clock .date {
+    color: var(--overlay1);
+    margin-left: 12px;
+    font-weight: 400;
+  }
+
+  /* Module pills on right */
+  .waybar-module {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(49, 50, 68, 0.6);
+  }
+  .waybar-module .icon {
+    font-size: 12px;
+  }
+  .mod-vol { color: var(--mauve); }
+  .mod-cpu { color: var(--sky); }
+  .mod-mem { color: var(--peach); }
+  .mod-bat { color: var(--green); }
+  .mod-power {
+    color: var(--red);
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(243, 139, 168, 0.1);
+    cursor: default;
+  }
+  .mod-power:hover {
+    background: rgba(243, 139, 168, 0.2);
+  }
+
+  /* === TILED WINDOWS === */
+  .windows-container {
+    position: absolute;
+    top: 56px; /* waybar + gap */
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+
+  .tile-window {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Active window gradient border */
+  .tile-window.active {
+    padding: 2px;
+    background: linear-gradient(135deg, var(--mauve), var(--blue), var(--mauve));
+    background-size: 200% 200%;
+    animation: borderGlow 4s ease-in-out infinite;
+  }
+  .tile-window.active .window-inner {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  /* Inactive window border */
+  .tile-window.inactive {
+    border: 2px solid var(--surface2);
+  }
+
+  @keyframes borderGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .tile-left {
+    flex: 1.15;
+  }
+  .tile-right {
+    flex: 0.85;
+  }
+
+  /* Window titlebar for Hyprland style */
+  .hypr-titlebar {
+    height: 32px;
+    background: var(--mantle);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+    border-bottom: 1px solid rgba(69, 71, 90, 0.3);
+  }
+  .hypr-titlebar .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .hypr-titlebar .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .dot-close { background: var(--red); }
+  .dot-max { background: var(--green); }
+  .dot-min { background: var(--yellow); }
+
+  .hypr-titlebar .title {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    color: var(--overlay1);
+    font-weight: 500;
+  }
+
+  /* === TERMINAL (Kitty) - LEFT TILE === */
+  .terminal-body {
+    background: rgba(30, 30, 46, 0.92);
+    height: calc(100% - 32px);
+    padding: 16px 20px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* neofetch styling */
+  .neofetch-container {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+
+  .neofetch-ascii {
+    white-space: pre;
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .ascii-c1 { color: var(--green); }
+  .ascii-c2 { color: var(--teal); }
+
+  .neofetch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12.5px;
+    padding-top: 4px;
+  }
+
+  .nf-header {
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .nf-user { color: var(--mauve); }
+  .nf-at { color: var(--overlay1); }
+  .nf-host { color: var(--blue); }
+  .nf-separator {
+    color: var(--surface2);
+    margin-bottom: 4px;
+  }
+  .nf-label { color: var(--mauve); font-weight: 600; }
+  .nf-value { color: var(--text); }
+  .nf-accent-blue { color: var(--blue); }
+  .nf-accent-green { color: var(--green); }
+  .nf-accent-pink { color: var(--pink); }
+  .nf-accent-yellow { color: var(--yellow); }
+  .nf-accent-peach { color: var(--peach); }
+  .nf-accent-mauve { color: var(--mauve); }
+  .nf-accent-sky { color: var(--sky); }
+  .nf-dim { color: var(--overlay0); }
+
+  .nf-colors {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .nf-color-block {
+    width: 24px; height: 12px;
+    border-radius: 2px;
+  }
+
+  /* Shell prompt */
+  .prompt-line {
+    margin-top: 4px;
+  }
+  .p-arrow { color: var(--blue); font-weight: 700; }
+  .p-dir { color: var(--mauve); font-weight: 600; }
+  .p-git { color: var(--peach); }
+  .p-symbol { color: var(--green); font-weight: 700; }
+  .p-cmd { color: var(--text); }
+
+  /* Cursor blink */
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 16px;
+    background: var(--lavender);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+    border-radius: 1px;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* === BROWSER WINDOW - RIGHT TILE === */
+  .browser-body {
+    background: var(--mantle);
+    height: calc(100% - 32px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .browser-toolbar {
+    height: 36px;
+    background: var(--crust);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+    border-bottom: 1px solid rgba(69, 71, 90, 0.3);
+  }
+
+  .browser-nav-btn {
+    width: 24px; height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--overlay1);
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: default;
+  }
+  .browser-nav-btn:hover {
+    background: var(--surface0);
+  }
+
+  .browser-url {
+    flex: 1;
+    height: 26px;
+    background: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 8px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    color: var(--subtext0);
+    font-family: inherit;
+    gap: 6px;
+  }
+  .url-lock { color: var(--green); font-size: 10px; }
+  .url-text { color: var(--text); }
+  .url-domain { color: var(--subtext0); }
+
+  .browser-tabs {
+    height: 32px;
+    background: var(--crust);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 8px;
+    gap: 2px;
+  }
+  .browser-tab {
+    height: 28px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--overlay1);
+    border-radius: 8px 8px 0 0;
+    cursor: default;
+    background: var(--mantle);
+  }
+  .browser-tab.active {
+    background: var(--base);
+    color: var(--text);
+  }
+  .browser-tab .tab-close {
+    font-size: 9px;
+    color: var(--overlay0);
+    cursor: default;
+  }
+
+  .browser-content {
+    flex: 1;
+    background: var(--base);
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  /* Simulated Catppuccin GitHub page */
+  .gh-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .gh-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mauve), var(--blue));
+  }
+  .gh-repo-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .gh-repo-slash {
+    color: var(--overlay0);
+    font-weight: 400;
+  }
+  .gh-repo-desc {
+    font-size: 12px;
+    color: var(--subtext0);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .gh-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .gh-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .badge-stars {
+    background: rgba(249, 226, 175, 0.1);
+    color: var(--yellow);
+  }
+  .badge-forks {
+    background: rgba(137, 180, 250, 0.1);
+    color: var(--blue);
+  }
+  .badge-issues {
+    background: rgba(166, 227, 161, 0.1);
+    color: var(--green);
+  }
+  .badge-license {
+    background: rgba(203, 166, 247, 0.1);
+    color: var(--mauve);
+  }
+
+  /* Color palette display */
+  .gh-palette {
+    margin-top: 16px;
+  }
+  .gh-palette-title {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .palette-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .palette-swatch {
+    width: 48px; height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 3px;
+    font-size: 7px;
+    font-weight: 600;
+  }
+  .palette-swatch.dark-text { color: var(--crust); }
+  .palette-swatch.light-text { color: var(--text); }
+
+  /* File list */
+  .gh-files {
+    margin-top: 16px;
+    border: 1px solid var(--surface0);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .gh-file-header {
+    padding: 8px 14px;
+    background: var(--surface0);
+    font-size: 11px;
+    color: var(--subtext0);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gh-file-row {
+    padding: 7px 14px;
+    font-size: 11px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(69, 71, 90, 0.3);
+  }
+  .gh-file-row:hover {
+    background: rgba(49, 50, 68, 0.3);
+  }
+  .gh-file-icon { color: var(--overlay0); font-size: 13px; }
+  .gh-file-name { color: var(--blue); font-weight: 500; }
+  .gh-file-msg { color: var(--overlay0); flex: 1; text-align: right; font-size: 10px; }
+
+  /* Watermark */
+  .watermark {
+    position: absolute;
+    bottom: 18px; right: 24px;
+    font-size: 11px;
+    color: rgba(205, 214, 244, 0.1);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    z-index: 200;
+  }
+
+  /* Subtle ambient glow behind active window */
+  .tile-window.active::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: -20px; right: -20px; bottom: -20px;
+    background: linear-gradient(135deg,
+      rgba(203, 166, 247, 0.08),
+      rgba(137, 180, 250, 0.06)
+    );
+    border-radius: 20px;
+    z-index: -1;
+    filter: blur(20px);
+  }
+</style>
+</head>
+<body>
+
+<!-- Wallpaper -->
+<div class="wallpaper">
+  <div class="wall-blob b1"></div>
+  <div class="wall-blob b2"></div>
+  <div class="wall-blob b3"></div>
+  <div class="wall-blob b4"></div>
+  <div class="wall-blob b5"></div>
+  <div class="wall-blob b6"></div>
+  <div class="wall-wave"></div>
+  <div class="wall-wave2"></div>
+  <div class="wall-mesh"></div>
+  <div class="wall-noise"></div>
+</div>
+
+<!-- Waybar -->
+<div class="waybar">
+  <div class="waybar-left">
+    <div class="ws-pill active">1</div>
+    <div class="ws-pill occupied">2</div>
+    <div class="ws-pill">3</div>
+    <div class="ws-pill">4</div>
+    <div class="ws-pill">5</div>
+  </div>
+
+  <div class="waybar-center">
+    <div class="waybar-clock">
+      15:30
+      <span class="date">Sunday, March 02</span>
+    </div>
+  </div>
+
+  <div class="waybar-right">
+    <div class="waybar-module mod-vol">
+      <span class="icon">&#128266;</span>
+      72%
+    </div>
+    <div class="waybar-module mod-cpu">
+      <span class="icon">&#9881;</span>
+      15%
+    </div>
+    <div class="waybar-module mod-mem">
+      <span class="icon">&#9646;</span>
+      3.2G
+    </div>
+    <div class="waybar-module mod-bat">
+      <span class="icon">&#9889;</span>
+      87%
+    </div>
+    <div class="waybar-module mod-power">
+      <span class="icon">&#9211;</span>
+    </div>
+  </div>
+</div>
+
+<!-- Tiled Windows -->
+<div class="windows-container">
+
+  <!-- LEFT: Terminal (Kitty) with neofetch - ACTIVE -->
+  <div class="tile-window tile-left active">
+    <div class="window-inner">
+      <div class="hypr-titlebar">
+        <div class="dots">
+          <div class="dot dot-close"></div>
+          <div class="dot dot-min"></div>
+          <div class="dot dot-max"></div>
+        </div>
+        <div class="title">kitty - conor@lmde:~</div>
+      </div>
+      <div class="terminal-body">
+
+        <!-- Prompt + neofetch command -->
+        <div class="prompt-line">
+          <span class="p-arrow">&#10095;</span>
+          <span class="p-dir"> ~/</span>
+          <span class="p-git"> (main)</span>
+          <span class="p-cmd"> neofetch</span>
+        </div>
+        <div style="height: 8px;"></div>
+
+        <!-- Neofetch output -->
+        <div class="neofetch-container">
+          <div class="neofetch-ascii"><span class="ascii-c1">   .;ldkO0000Okdl;.
+  .kO0KKKKKKKKKKKK0Ok.
+ ,0KKKKKKKKKKKKKKKKKKK,
+.OKKKKKKKKKKKKKKKKKKKKK.
+:KKKKKKKKKKKKKKKKKKKKKKK:
+dKKKKKKKKKKKKKKKKKKKKKKd
+dKKKKKKKKKKKKKKKKKKKKKKd
+:KKKKKKKKKKKKKKKKKKKKKKK:
+.OKKKKKKKKKKKKKKKKKKKKK.
+ ,0KKKKKKKKKKKKKKKKKKK,
+  .kO0KKKKKKKKKKKK0Ok.
+    .;ldkO0000Okdl;.</span></div>
+          <div class="neofetch-info">
+            <div class="nf-header"><span class="nf-user">conor</span><span class="nf-at">@</span><span class="nf-host">lmde</span></div>
+            <div class="nf-separator">---------------------</div>
+            <div><span class="nf-label">OS</span>        <span class="nf-value">LMDE 7 Gigi x86_64</span></div>
+            <div><span class="nf-label">Host</span>      <span class="nf-value">MacBookPro11,4</span></div>
+            <div><span class="nf-label">Kernel</span>    <span class="nf-value">6.12.48+deb13-amd64</span></div>
+            <div><span class="nf-label">Uptime</span>    <span class="nf-value">3 hours, 42 mins</span></div>
+            <div><span class="nf-label">Packages</span>  <span class="nf-value">1847 (dpkg)</span></div>
+            <div><span class="nf-label">Shell</span>     <span class="nf-accent-green">bash 5.2.21</span></div>
+            <div><span class="nf-label">DE</span>        <span class="nf-accent-mauve">Hyprland</span></div>
+            <div><span class="nf-label">WM</span>        <span class="nf-accent-blue">Hyprland (Wayland)</span></div>
+            <div><span class="nf-label">Theme</span>     <span class="nf-accent-pink">Catppuccin Mocha</span></div>
+            <div><span class="nf-label">Terminal</span>  <span class="nf-accent-sky">kitty 0.36.4</span></div>
+            <div><span class="nf-label">CPU</span>       <span class="nf-value">Intel i7-4870HQ @ 2.50GHz</span></div>
+            <div><span class="nf-label">GPU</span>       <span class="nf-value">AMD Radeon R9 M370X</span></div>
+            <div><span class="nf-label">Memory</span>    <span class="nf-accent-peach">3247MiB</span> <span class="nf-dim">/ 8192MiB</span></div>
+            <div class="nf-colors">
+              <div class="nf-color-block" style="background: var(--red);"></div>
+              <div class="nf-color-block" style="background: var(--peach);"></div>
+              <div class="nf-color-block" style="background: var(--yellow);"></div>
+              <div class="nf-color-block" style="background: var(--green);"></div>
+              <div class="nf-color-block" style="background: var(--blue);"></div>
+              <div class="nf-color-block" style="background: var(--mauve);"></div>
+              <div class="nf-color-block" style="background: var(--pink);"></div>
+              <div class="nf-color-block" style="background: var(--text);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height: 6px;"></div>
+        <div class="prompt-line">
+          <span class="p-arrow">&#10095;</span>
+          <span class="p-dir"> ~/</span>
+          <span class="p-git"> (main)</span>
+          <span class="p-cmd"> </span><span class="cursor"></span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Browser Window - INACTIVE -->
+  <div class="tile-window tile-right inactive">
+    <div class="hypr-titlebar">
+      <div class="dots">
+        <div class="dot dot-close"></div>
+        <div class="dot dot-min"></div>
+        <div class="dot dot-max"></div>
+      </div>
+      <div class="title">Firefox</div>
+    </div>
+    <div class="browser-body">
+      <div class="browser-tabs">
+        <div class="browser-tab active">
+          &#128049; catppuccin/catppuccin
+          <span class="tab-close">&#10005;</span>
+        </div>
+        <div class="browser-tab">
+          &#127760; Hyprland Wiki
+          <span class="tab-close">&#10005;</span>
+        </div>
+      </div>
+      <div class="browser-toolbar">
+        <div class="browser-nav-btn">&larr;</div>
+        <div class="browser-nav-btn">&rarr;</div>
+        <div class="browser-nav-btn">&#8635;</div>
+        <div class="browser-url">
+          <span class="url-lock">&#128274;</span>
+          <span class="url-text">github.com</span><span class="url-domain">/catppuccin/catppuccin</span>
+        </div>
+      </div>
+      <div class="browser-content">
+        <div class="gh-header">
+          <div class="gh-avatar"></div>
+          <div class="gh-repo-name">catppuccin <span class="gh-repo-slash">/</span> catppuccin</div>
+        </div>
+        <div class="gh-repo-desc">
+          Soothing pastel theme for the high-spirited!
+        </div>
+        <div class="gh-badges">
+          <div class="gh-badge badge-stars">&#11088; 15.2k</div>
+          <div class="gh-badge badge-forks">&#128268; 892</div>
+          <div class="gh-badge badge-issues">&#9898; 42 open</div>
+          <div class="gh-badge badge-license">&#128196; MIT</div>
+        </div>
+
+        <!-- Palette preview -->
+        <div class="gh-palette">
+          <div class="gh-palette-title">Mocha Palette</div>
+          <div class="palette-row">
+            <div class="palette-swatch dark-text" style="background: var(--rosewater);">ros</div>
+            <div class="palette-swatch dark-text" style="background: var(--flamingo);">fla</div>
+            <div class="palette-swatch dark-text" style="background: var(--pink);">pnk</div>
+            <div class="palette-swatch dark-text" style="background: var(--mauve);">mau</div>
+            <div class="palette-swatch dark-text" style="background: var(--red);">red</div>
+            <div class="palette-swatch dark-text" style="background: var(--maroon);">mar</div>
+            <div class="palette-swatch dark-text" style="background: var(--peach);">pch</div>
+          </div>
+          <div class="palette-row">
+            <div class="palette-swatch dark-text" style="background: var(--yellow);">ylw</div>
+            <div class="palette-swatch dark-text" style="background: var(--green);">grn</div>
+            <div class="palette-swatch dark-text" style="background: var(--teal);">tea</div>
+            <div class="palette-swatch dark-text" style="background: var(--sky);">sky</div>
+            <div class="palette-swatch dark-text" style="background: var(--sapphire);">sap</div>
+            <div class="palette-swatch dark-text" style="background: var(--blue);">blu</div>
+            <div class="palette-swatch dark-text" style="background: var(--lavender);">lav</div>
+          </div>
+          <div class="palette-row">
+            <div class="palette-swatch light-text" style="background: var(--base);">bas</div>
+            <div class="palette-swatch light-text" style="background: var(--mantle);">man</div>
+            <div class="palette-swatch light-text" style="background: var(--crust);">cru</div>
+            <div class="palette-swatch light-text" style="background: var(--surface0);">sf0</div>
+            <div class="palette-swatch light-text" style="background: var(--surface1);">sf1</div>
+            <div class="palette-swatch light-text" style="background: var(--surface2);">sf2</div>
+            <div class="palette-swatch light-text" style="background: var(--overlay0);">ol0</div>
+          </div>
+        </div>
+
+        <!-- File list -->
+        <div class="gh-files" style="margin-top: 16px;">
+          <div class="gh-file-header">
+            <span style="color: var(--mauve);">&#9679;</span>
+            catppuccin - Initial commit
+          </div>
+          <div class="gh-file-row">
+            <span class="gh-file-icon">&#128193;</span>
+            <span class="gh-file-name">.github</span>
+            <span class="gh-file-msg">chore: update workflows</span>
+          </div>
+          <div class="gh-file-row">
+            <span class="gh-file-icon">&#128193;</span>
+            <span class="gh-file-name">docs</span>
+            <span class="gh-file-msg">docs: add style guide</span>
+          </div>
+          <div class="gh-file-row">
+            <span class="gh-file-icon">&#128196;</span>
+            <span class="gh-file-name">README.md</span>
+            <span class="gh-file-msg">docs: update readme</span>
+          </div>
+          <div class="gh-file-row">
+            <span class="gh-file-icon">&#128196;</span>
+            <span class="gh-file-name">LICENSE</span>
+            <span class="gh-file-msg">chore: add MIT license</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Watermark -->
+<div class="watermark">Hyprland + Catppuccin Mocha</div>
+
+</body>
+</html>
