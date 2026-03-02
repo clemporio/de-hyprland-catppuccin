@@ -1,0 +1,147 @@
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║  Waybar Configuration - Catppuccin Mocha                        ║
+// ║  DE5 - Hyprland Status Bar                                      ║
+// ╚══════════════════════════════════════════════════════════════════╝
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 0,
+    "margin-top": 6,
+    "margin-left": 12,
+    "margin-right": 12,
+    "exclusive": true,
+    "passthrough": false,
+    "fixed-center": true,
+    "gtk-layer-shell": true,
+
+    // ── Module Layout ────────────────────────────────────────────
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "cpu",
+        "memory",
+        "battery",
+        "custom/power"
+    ],
+
+    // ── Hyprland Workspaces ──────────────────────────────────────
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "sort-by-number": true,
+        "all-outputs": true
+    },
+
+    // ── Clock ────────────────────────────────────────────────────
+    "clock": {
+        "format": "  {:%H:%M    %A, %B %d}",
+        "format-alt": "  {:%Y-%m-%d  %H:%M:%S}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#f9e2af'><b>{}</b></span>",
+                "days": "<span color='#cdd6f4'>{}</span>",
+                "weeks": "<span color='#94e2d5'><b>W{}</b></span>",
+                "weekdays": "<span color='#fab387'><b>{}</b></span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        },
+        "interval": 1
+    },
+
+    // ── System Tray ──────────────────────────────────────────────
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true
+    },
+
+    // ── PulseAudio / Volume ──────────────────────────────────────
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "  {volume}%",
+        "format-bluetooth-muted": "  Muted",
+        "format-muted": "  Muted",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "tooltip-format": "{desc}\nVolume: {volume}%",
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-",
+        "smooth-scrolling-threshold": 1
+    },
+
+    // ── CPU ──────────────────────────────────────────────────────
+    "cpu": {
+        "format": "  {usage}%",
+        "tooltip-format": "CPU Usage: {usage}%\n{avg_frequency} GHz",
+        "interval": 3,
+        "on-click": "kitty --title 'System Monitor' htop"
+    },
+
+    // ── Memory ───────────────────────────────────────────────────
+    "memory": {
+        "format": "  {percentage}%",
+        "format-alt": "  {used:0.1f}G / {total:0.1f}G",
+        "tooltip-format": "RAM: {used:0.1f}GiB / {total:0.1f}GiB ({percentage}%)\nSwap: {swapUsed:0.1f}GiB / {swapTotal:0.1f}GiB ({swapPercentage}%)",
+        "interval": 5,
+        "on-click": "kitty --title 'System Monitor' htop"
+    },
+
+    // ── Battery ──────────────────────────────────────────────────
+    "battery": {
+        "states": {
+            "good": 80,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "format-plugged": "  {capacity}%",
+        "format-full": "  Full",
+        "format-alt": "{icon}  {time}",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "Battery: {capacity}%\nStatus: {status}\nTime: {time}\nPower: {power:.1f}W",
+        "interval": 10
+    },
+
+    // ── Power Button ─────────────────────────────────────────────
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": "Power Menu",
+        "on-click": "rofi -show power-menu -modi power-menu:~/.config/rofi/rofi-power-menu",
+        "on-click-right": "hyprctl dispatch exit"
+    }
+}

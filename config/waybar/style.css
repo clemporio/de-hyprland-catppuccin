@@ -1,0 +1,238 @@
+/* ╔══════════════════════════════════════════════════════════════════╗
+ * ║  Waybar Stylesheet - Catppuccin Mocha                           ║
+ * ║  DE5 - Hyprland Status Bar                                      ║
+ * ╚══════════════════════════════════════════════════════════════════╝
+ *
+ * Catppuccin Mocha Palette:
+ * @base:      #1e1e2e    @mantle:    #181825    @crust:     #11111b
+ * @surface0:  #313244    @surface1:  #45475a    @surface2:  #585b70
+ * @overlay0:  #6c7086    @overlay1:  #7f849c    @overlay2:  #9399b2
+ * @text:      #cdd6f4    @subtext0:  #a6adc8    @subtext1:  #bac2de
+ * @lavender:  #b4befe    @blue:      #89b4fa    @sapphire:  #74c7ec
+ * @sky:       #89dceb    @teal:      #94e2d5    @green:     #a6e3a1
+ * @yellow:    #f9e2af    @peach:     #fab387    @maroon:    #eba0ac
+ * @red:       #f38ba8    @mauve:     #cba6f7    @pink:      #f5c2e7
+ * @flamingo:  #f2cdcd    @rosewater: #f5e0dc
+ */
+
+/* ── Global ───────────────────────────────────────────────────── */
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Noto Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* ── Bar ──────────────────────────────────────────────────────── */
+window#waybar {
+    background-color: rgba(30, 30, 46, 0.85);
+    border-radius: 12px;
+    border-bottom: 2px solid #313244;
+    color: #cdd6f4;
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ── Tooltips ─────────────────────────────────────────────────── */
+tooltip {
+    background-color: #1e1e2e;
+    border: 2px solid #313244;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+    font-size: 12px;
+}
+
+/* ── Common Module Styling ────────────────────────────────────── */
+#workspaces,
+#clock,
+#tray,
+#pulseaudio,
+#cpu,
+#memory,
+#battery,
+#custom-power {
+    padding: 0 14px;
+    margin: 4px 3px;
+    border-radius: 20px;
+    background-color: #313244;
+    color: #cdd6f4;
+    transition: all 0.3s ease;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  Workspaces                                                    ║
+ * ══════════════════════════════════════════════════════════════════ */
+#workspaces {
+    padding: 0 4px;
+    background-color: #313244;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 4px 2px;
+    border-radius: 16px;
+    background-color: transparent;
+    color: #a6adc8;
+    font-weight: 600;
+    min-width: 24px;
+    transition: all 0.3s ease;
+}
+
+#workspaces button:hover {
+    background-color: #45475a;
+    color: #cdd6f4;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.active {
+    background-color: #cba6f7;
+    color: #11111b;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background-color: #f38ba8;
+    color: #11111b;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  Clock                                                         ║
+ * ══════════════════════════════════════════════════════════════════ */
+#clock {
+    color: #b4befe;
+    font-weight: 600;
+    background-color: #313244;
+}
+
+#clock:hover {
+    background-color: #45475a;
+    color: #cdd6f4;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  System Tray                                                   ║
+ * ══════════════════════════════════════════════════════════════════ */
+#tray {
+    background-color: #313244;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #f38ba8;
+    border-radius: 20px;
+}
+
+#tray:hover {
+    background-color: #45475a;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  PulseAudio / Volume                                          ║
+ * ══════════════════════════════════════════════════════════════════ */
+#pulseaudio {
+    color: #cba6f7;
+}
+
+#pulseaudio:hover {
+    background-color: #45475a;
+    color: #f5c2e7;
+}
+
+#pulseaudio.muted {
+    color: #6c7086;
+    background-color: #313244;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  CPU                                                           ║
+ * ══════════════════════════════════════════════════════════════════ */
+#cpu {
+    color: #89dceb;
+}
+
+#cpu:hover {
+    background-color: #45475a;
+    color: #74c7ec;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  Memory                                                        ║
+ * ══════════════════════════════════════════════════════════════════ */
+#memory {
+    color: #fab387;
+}
+
+#memory:hover {
+    background-color: #45475a;
+    color: #f9e2af;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  Battery                                                       ║
+ * ══════════════════════════════════════════════════════════════════ */
+#battery {
+    color: #a6e3a1;
+}
+
+#battery:hover {
+    background-color: #45475a;
+    color: #94e2d5;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #a6e3a1;
+}
+
+#battery.good {
+    color: #a6e3a1;
+}
+
+#battery.warning:not(.charging) {
+    color: #f9e2af;
+    background-color: rgba(249, 226, 175, 0.1);
+}
+
+#battery.critical:not(.charging) {
+    color: #f38ba8;
+    background-color: rgba(243, 139, 168, 0.15);
+    animation: blink 1.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: rgba(243, 139, 168, 0.3);
+        color: #cdd6f4;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * ║  Power Button                                                  ║
+ * ══════════════════════════════════════════════════════════════════ */
+#custom-power {
+    color: #f38ba8;
+    padding: 0 12px;
+    font-size: 15px;
+}
+
+#custom-power:hover {
+    background-color: #f38ba8;
+    color: #11111b;
+}

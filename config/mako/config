@@ -1,0 +1,81 @@
+# ╔══════════════════════════════════════════════════════════════════╗
+# ║  Mako Notification Daemon - Catppuccin Mocha                    ║
+# ║  DE5 - Hyprland Notifications                                   ║
+# ╚══════════════════════════════════════════════════════════════════╝
+
+# ── Appearance ────────────────────────────────────────────────────
+font=JetBrainsMono Nerd Font 11
+background-color=#1e1e2edd
+text-color=#cdd6f4
+border-color=#cba6f7
+border-size=2
+border-radius=10
+padding=14,20
+
+# ── Layout ────────────────────────────────────────────────────────
+width=380
+height=120
+margin=12
+anchor=top-right
+layer=overlay
+icons=1
+icon-path=/usr/share/icons/Papirus-Dark
+max-icon-size=48
+
+# ── Behavior ──────────────────────────────────────────────────────
+default-timeout=5000
+ignore-timeout=0
+max-visible=4
+sort=-time
+group-by=app-name
+on-button-left=dismiss
+on-button-middle=none
+on-button-right=dismiss-all
+on-touch=dismiss
+
+# ── Format ────────────────────────────────────────────────────────
+format=<b>%s</b>\n%b
+markup=1
+actions=1
+
+# ── Urgency Overrides ────────────────────────────────────────────
+[urgency=low]
+border-color=#89b4fa
+background-color=#1e1e2ecc
+default-timeout=3000
+
+[urgency=normal]
+border-color=#cba6f7
+background-color=#1e1e2edd
+default-timeout=5000
+
+[urgency=critical]
+border-color=#f38ba8
+background-color=#1e1e2eee
+text-color=#f38ba8
+default-timeout=0
+ignore-timeout=1
+
+# ── Application Overrides ────────────────────────────────────────
+[app-name=Spotify]
+border-color=#a6e3a1
+
+[app-name=Firefox]
+border-color=#89b4fa
+
+[app-name=discord]
+border-color=#89b4fa
+
+[app-name=Volume]
+border-color=#cba6f7
+default-timeout=2000
+group-by=app-name
+
+[app-name=Brightness]
+border-color=#f9e2af
+default-timeout=2000
+group-by=app-name
+
+[app-name=Screenshot]
+border-color=#a6e3a1
+default-timeout=3000
